@@ -68,7 +68,7 @@ export class PythonBuildPipeline extends Construct {
 
         const project = new PipelineProject(this, 'Pipeline', {
             environment: {
-                buildImage: LinuxBuildImage.STANDARD_5_0
+                buildImage: LinuxBuildImage.STANDARD_7_0
             },
             buildSpec: defaultBuildSpec
         });
@@ -118,7 +118,7 @@ export class PythonBuildPipeline extends Construct {
         const versionUpdateFn = new Function(this, 'version-update-fn', {
             code: Code.fromAsset('flink-app-redeploy-hook'),
             handler: "app.lambda_handler",
-            runtime: Runtime.PYTHON_3_9,
+            runtime: Runtime.PYTHON_3_12,
             environment: {
                 ASSET_BUCKET_ARN: props.deployBucket.bucketArn,
                 FILE_KEY: s3BasePath + "/" + props.appName + "-latest.zip",

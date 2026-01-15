@@ -27,7 +27,7 @@ export class ApplicationStack extends Stack {
         const dataSourceFn = new Function(this, 'data-source', {
             code: Code.fromAsset("data-source-function"),
             handler: "app.lambda_handler",
-            runtime: Runtime.PYTHON_3_9,
+            runtime: Runtime.PYTHON_3_12,
             environment: {
                 STREAM_NAME: stream.streamName
             }
@@ -59,7 +59,7 @@ export class ApplicationStack extends Stack {
         const application = new kda.Application(this, 'app', {
                 applicationName: APPLICATION_NAME,
                 code: kda.ApplicationCode.fromBucket(assetBucket, binaryPath),
-                runtime: kda.Runtime.FLINK_1_13,
+                runtime: kda.Runtime.FLINK_1_19,
                 propertyGroups: propertyGroups,
                 snapshotsEnabled: false, // true for the real environment
                 parallelismPerKpu: 1,
